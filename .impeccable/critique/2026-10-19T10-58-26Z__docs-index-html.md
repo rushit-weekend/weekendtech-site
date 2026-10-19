@@ -10,6 +10,7 @@ target_fingerprint: "sha256:90aa2fb3a7da99dac697e56e531c9d4e06264a3abb302f5831a1
 target_path: /Users/personal/Developer/WebProjects/weekendtech-site/docs/index.html
 timestamp: 2026-10-19T10-58-26Z
 slug: docs-index-html
+closed: true
 ---
 Method: dual-agent (A: design review · B: detector)
 
