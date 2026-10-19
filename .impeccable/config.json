@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-10-19T09:38:29.470Z",
+        "reason": "Brand guide §5 (WEEKENDtech Brand Guide.pdf) pins Plus Jakarta Sans as the single family, matching the logo; recorded in PRODUCT.md Brand Commitments"
+      }
+    ]
+  }
+}
