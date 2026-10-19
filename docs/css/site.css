@@ -1,12 +1,13 @@
 /* Weekend Tech website — built on tokens.css (brand guide §8–9) */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--wt-header-h) + var(--wt-space-4)); -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+::selection { background: var(--wt-royal); color: var(--wt-white); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -21,12 +22,12 @@ img, svg { display: block; max-width: 100%; }
 
 .container {
   width: 100%;
-  max-width: calc(var(--wt-container) + 2 * 72px);
+  max-width: calc(var(--wt-container) + 2 * var(--wt-gutter-wide));
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: var(--wt-space-4);
 }
-@media (min-width: 768px) { .container { padding-inline: 24px; } }
-@media (min-width: 1024px) { .container { padding-inline: 72px; } }
+@media (min-width: 768px) { .container { padding-inline: var(--wt-space-6); } }
+@media (min-width: 1024px) { .container { padding-inline: var(--wt-gutter-wide); } }
 
 .icon {
   width: 24px; height: 24px; flex: none;
@@ -34,11 +35,6 @@ img, svg { display: block; max-width: 100%; }
   stroke-linecap: round; stroke-linejoin: round;
 }
 .icon-lg { width: 32px; height: 32px; }
-
-.overline {
-  font-size: var(--wt-fs-overline); line-height: 16px; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--wt-slate);
-}
 
 /* Buttons */
 .btn {
@@ -63,7 +59,7 @@ img, svg { display: block; max-width: 100%; }
   position: sticky; top: 0; z-index: 50;
   background: var(--wt-white); border-bottom: 1px solid var(--wt-border);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: var(--wt-space-6); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--wt-header-h); gap: var(--wt-space-6); }
 /* Clear space = height of the capital E on every side of the wordmark */
 .brand { display: block; padding-block: var(--wt-space-4); }
 .brand img { width: 168px; height: auto; }
@@ -86,7 +82,7 @@ img, svg { display: block; max-width: 100%; }
   .site-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: var(--wt-space-4);
-    padding: var(--wt-space-4) 16px var(--wt-space-6);
+    padding: var(--wt-space-4) var(--wt-space-4) var(--wt-space-6);
     background: var(--wt-white); border-bottom: 1px solid var(--wt-border);
     box-shadow: var(--wt-shadow-float);
   }
@@ -97,31 +93,32 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* Sections */
-.section { padding-block: 64px; }
-@media (min-width: 1024px) { .section { padding-block: 96px; } }
+.section { padding-block: var(--wt-space-16); }
+@media (min-width: 1024px) { .section { padding-block: var(--wt-space-24); } }
 .section-tint { background: var(--wt-surface); border-block: 1px solid var(--wt-border); }
 
 .section-head { max-width: var(--wt-measure); margin-bottom: var(--wt-space-12); }
-.section-head p { margin-top: var(--wt-space-4); font-size: var(--wt-fs-body-lg); line-height: 1.67; color: var(--wt-slate); }
+.section-head p { margin-top: var(--wt-space-4); text-wrap: pretty; font-size: var(--wt-fs-body-lg); line-height: 1.67; color: var(--wt-slate); }
 
 /* Hero */
-.hero { padding-block: 48px 64px; }
-@media (min-width: 1024px) { .hero { padding-block: 96px; } }
+.hero { padding-block: var(--wt-space-12) var(--wt-space-16); }
+@media (min-width: 1024px) { .hero { padding-block: var(--wt-space-24); } }
 .hero-grid { display: grid; gap: var(--wt-space-12); align-items: center; }
 @media (min-width: 1024px) { .hero-grid { grid-template-columns: 7fr 5fr; gap: var(--wt-space-16); } }
 
 .display {
-  margin-top: var(--wt-space-4);
   font-size: var(--wt-fs-display); font-weight: 800; line-height: 1.125; letter-spacing: -0.03em;
   color: var(--wt-navy);
 }
 /* The logo's signature: heavy word, then a light orange one (once per page) */
 .display .light { font-weight: 300; color: var(--wt-orange); letter-spacing: -0.02em; }
-.lead { margin-top: var(--wt-space-6); max-width: 34em; font-size: var(--wt-fs-body-lg); line-height: 1.67; color: var(--wt-slate); }
+/* Jakarta's comma has a wide left side-bearing that opens a gap at display sizes */
+.display .tuck { margin-left: -0.08em; }
+.lead { margin-top: var(--wt-space-6); max-width: 34em; text-wrap: pretty; font-size: var(--wt-fs-body-lg); line-height: 1.67; color: var(--wt-slate); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--wt-space-3); margin-top: var(--wt-space-8); }
 
 .hero-panel {
-  position: relative; display: grid; grid-template-columns: 1fr 14%;
+  position: relative; display: grid; grid-template-columns: 1fr minmax(56px, 14%);
   min-height: 360px; overflow: hidden;
   background: var(--wt-royal); color: var(--wt-white); border-radius: var(--wt-radius-lg);
 }
@@ -162,13 +159,13 @@ img, svg { display: block; max-width: 100%; }
 .build-grid { display: grid; gap: var(--wt-space-8); }
 @media (min-width: 1024px) {
   .build-grid { grid-template-columns: 5fr 7fr; gap: var(--wt-space-16); align-items: start; }
-  .build-grid .section-head { margin-bottom: 0; position: sticky; top: 120px; }
+  .build-grid .section-head { margin-bottom: 0; position: sticky; top: calc(var(--wt-header-h) + var(--wt-space-12)); }
 }
 .capabilities { display: grid; gap: var(--wt-space-8); }
 @media (min-width: 640px) { .capabilities { grid-template-columns: 1fr 1fr; } }
 .capabilities li { display: flex; gap: var(--wt-space-4); }
 .capabilities .icon {
-  width: 48px; height: 48px; padding: 12px; box-sizing: border-box;
+  width: 48px; height: 48px; padding: var(--wt-space-3); box-sizing: border-box;
   color: var(--wt-royal); background: var(--wt-royal-tint); border-radius: var(--wt-radius-sm);
 }
 .capabilities h3 { font-size: var(--wt-fs-h4); font-weight: 600; letter-spacing: -0.01em; line-height: 1.36; }
@@ -203,8 +200,7 @@ img, svg { display: block; max-width: 100%; }
   background: var(--wt-royal-tint); color: var(--wt-royal); font-size: var(--wt-fs-small); font-weight: 600;
 }
 .callout {
-  padding: var(--wt-space-6); background: var(--wt-orange-tint);
-  border-left: 6px solid var(--wt-orange); border-radius: 0 var(--wt-radius-md) var(--wt-radius-md) 0;
+  padding: var(--wt-space-6); background: var(--wt-orange-tint); border-radius: var(--wt-radius-md);
 }
 .callout strong { font-weight: 700; }
 
@@ -219,11 +215,13 @@ img, svg { display: block; max-width: 100%; }
   padding: var(--wt-space-8); border: 1px solid var(--wt-border); border-radius: var(--wt-radius-md);
 }
 @media (max-width: 639px) { .contact-form { padding: var(--wt-space-6) var(--wt-space-4); } }
+.form-hint { font-size: var(--wt-fs-small); color: var(--wt-slate); }
 .field { display: grid; gap: var(--wt-space-2); }
 .field label { font-weight: 600; font-size: var(--wt-fs-small); }
 .field input, .field select, .field textarea {
   width: 100%; min-height: 52px; padding: var(--wt-space-3) var(--wt-space-4);
   font: 400 var(--wt-fs-body)/1.5 var(--wt-font); color: var(--wt-navy); background: var(--wt-white);
+  caret-color: var(--wt-royal);
   border: 2px solid var(--wt-border-strong); border-radius: var(--wt-radius-sm);
   transition: border-color var(--wt-dur-fast) var(--wt-ease), box-shadow var(--wt-dur-fast) var(--wt-ease);
 }
@@ -252,4 +250,4 @@ img, svg { display: block; max-width: 100%; }
 .site-footer a { color: var(--wt-white); font-weight: 600; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
 .site-footer a:hover { color: var(--wt-orange-soft); }
 .site-footer :focus-visible { outline-color: var(--wt-orange-soft); }
-.legal { width: 100%; font-size: var(--wt-fs-small); color: #CBD5E1; padding-top: var(--wt-space-6); border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.legal { width: 100%; font-size: var(--wt-fs-small); color: var(--wt-border-strong); padding-top: var(--wt-space-6); border-top: 1px solid rgba(255, 255, 255, 0.12); }

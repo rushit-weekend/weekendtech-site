@@ -1,5 +1,6 @@
 /* Weekend Tech design tokens — v1.0 (30 Sep 2026) */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+/* Fonts load from a <link> in each page's <head>, not an @import here, so the browser
+   finds them without waiting for this file. JetBrains Mono: add it to that link when a page uses code. */
 
 :root {
   /* Brand colours */
@@ -63,6 +64,8 @@
 
   /* Layout */
   --wt-container: 1200px;
+  --wt-gutter-wide: 72px;     /* page margin from 1024px up */
+  --wt-header-h: 72px;
   --wt-measure: 680px;
 }
 
