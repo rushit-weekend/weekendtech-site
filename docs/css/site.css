@@ -158,9 +158,9 @@ img, svg { display: block; max-width: 100%; }
 .offer-meta { margin-top: var(--wt-space-1); font-size: var(--wt-fs-small); font-weight: 600; color: var(--wt-royal); }
 .offer > p:not(.offer-meta) { margin-top: var(--wt-space-4); color: var(--wt-slate); }
 .ticks { margin-top: var(--wt-space-6); padding-top: var(--wt-space-6); border-top: 1px solid var(--wt-border); display: grid; gap: var(--wt-space-3); }
-.ticks li { position: relative; padding-left: var(--wt-space-8); font-size: var(--wt-fs-small); line-height: 22px; }
+.ticks li { position: relative; padding-left: var(--wt-space-8); line-height: 24px; }
 .ticks li::before {
-  content: ""; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px;
+  content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px;
   border-left: 2px solid var(--wt-royal); border-bottom: 2px solid var(--wt-royal);
   transform: rotate(-45deg);
 }
@@ -169,7 +169,7 @@ img, svg { display: block; max-width: 100%; }
 .build-grid { display: grid; gap: var(--wt-space-8); }
 @media (min-width: 1024px) {
   .build-grid { grid-template-columns: 5fr 7fr; gap: var(--wt-space-16); align-items: start; }
-  .build-grid .section-head { margin-bottom: 0; position: sticky; top: calc(var(--wt-header-h) + var(--wt-space-12)); }
+  .build-grid .section-head { margin-bottom: 0; }
 }
 .capabilities { display: grid; gap: var(--wt-space-8); }
 @media (min-width: 640px) { .capabilities { grid-template-columns: 1fr 1fr; } }
@@ -213,7 +213,7 @@ img, svg { display: block; max-width: 100%; }
 .update-title { font-size: var(--wt-fs-h4); font-weight: 700; letter-spacing: -0.01em; }
 .update-build { font-size: var(--wt-fs-small); font-weight: 600; color: var(--wt-royal); font-variant-numeric: tabular-nums; }
 .update-group { margin-top: var(--wt-space-6); }
-.update-group h4 { font-size: var(--wt-fs-small); font-weight: 700; letter-spacing: 0; line-height: 22px; }
+.update-group h4 { font-size: var(--wt-fs-body); font-weight: 700; letter-spacing: 0; line-height: 24px; }
 .update-group ul { display: grid; gap: var(--wt-space-2); margin-top: var(--wt-space-2); }
 .update-group li { position: relative; padding-left: var(--wt-space-6); }
 .update-group li::before {
