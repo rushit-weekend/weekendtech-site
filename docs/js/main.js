@@ -9,6 +9,13 @@ function setNav(open) {
 
 toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+// Close when the visitor taps elsewhere or tabs out of the open menu
+document.addEventListener('click', (e) => {
+  if (nav.classList.contains('is-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+});
+nav.addEventListener('focusout', (e) => {
+  if (nav.classList.contains('is-open') && !nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) setNav(false);
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav.classList.contains('is-open')) { setNav(false); toggle.focus(); }
 });
@@ -65,6 +72,7 @@ form.addEventListener('submit', async (e) => {
   submit.textContent = 'Sending…';
   note.textContent = '';
   note.classList.remove('is-error');
+  note.setAttribute('role', 'status');
 
   try {
     const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
@@ -80,6 +88,11 @@ form.addEventListener('submit', async (e) => {
     submit.disabled = false;
     submit.textContent = 'Send project details';
     note.classList.add('is-error');
-    note.textContent = `Your details didn't send. Check your connection and try again, or email ${CONTACT_EMAIL}.`;
+    note.setAttribute('role', 'alert');
+    note.textContent = "Your details didn't send. Check your connection and try again, or email ";
+    const mail = document.createElement('a');
+    mail.href = `mailto:${CONTACT_EMAIL}`;
+    mail.textContent = CONTACT_EMAIL;
+    note.append(mail, '.');
   }
 });

@@ -22,8 +22,9 @@ const MAX_LEN = { name: 200, email: 254, kind: 100, message: 5000 };
 function doPost(e) {
   const p = (e && e.parameter) || {};
 
-  // Bots fill the hidden "company" field; real visitors never see it.
-  if (p.company) return json({ ok: true });
+  // Bots fill the hidden "wt_extra" field; real visitors never see it. (It used to be
+  // "company", which browser autofill could fill in for real people.)
+  if (p.wt_extra) return json({ ok: true });
 
   const data = {
     name: clean(p.name, MAX_LEN.name),

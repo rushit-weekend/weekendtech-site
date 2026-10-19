@@ -32,6 +32,7 @@
       <a class="brand" href="#top" aria-label="Weekend Tech, home">
         <img src="assets/wordmark-color.svg" alt="Weekend Tech" width="168" height="24">
       </a>
+      <a class="btn btn-accent btn-sm header-cta" href="#contact">Start a project</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         <span class="sr-only">Menu</span>
@@ -56,8 +57,8 @@
           <h1 class="display">Serious software<span class="tuck">,</span> shipped with <span class="light">weekend energy.</span></h1>
           <p class="lead">We're a software studio in Mumbai, building web, mobile and backend products and enterprise AI for teams in India, Australia and beyond. Before we start, you get a written scope, a fixed price and a launch date planned around your project.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#services">See how we can help</a>
-            <a class="btn btn-secondary" href="#process">How we work</a>
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#services">See how we can help</a>
           </div>
         </div>
 
@@ -282,10 +283,11 @@
             <textarea id="message" name="message" rows="5" required></textarea>
             <p class="error" id="message-error" hidden>Add a line or two about the product.</p>
           </div>
-          <!-- Spam trap: hidden from people, filled in by bots -->
+          <!-- Spam trap: hidden from people, filled in by bots. The name and label are
+               deliberately not ones browser autofill recognises (it used to be "company"). -->
           <div class="hp" aria-hidden="true">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+            <label for="wt-extra">Leave this field empty</label>
+            <input id="wt-extra" name="wt_extra" type="text" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn btn-primary" type="submit">Send project details</button>
           <p class="form-note" id="form-note" role="status"></p>

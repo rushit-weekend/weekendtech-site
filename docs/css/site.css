@@ -64,6 +64,11 @@ img, svg { display: block; max-width: 100%; }
 .brand { display: block; flex: none; padding-block: var(--wt-space-4); }
 .brand img { width: 168px; height: auto; }
 
+.header-cta { display: none; }
+/* Below 360px the logo, CTA and menu button no longer fit on one line; the hero CTA covers it */
+@media (max-width: 359px) { .header-inner .header-cta { display: none; } }
+/* Small phones: logo at 136px (brand minimum is 120px) so the CTA fits beside it */
+@media (max-width: 479px) { .brand img { width: 136px; } }
 .nav-toggle {
   display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
   background: none; border: 0; border-radius: var(--wt-radius-sm); color: var(--wt-navy); cursor: pointer;
@@ -80,6 +85,10 @@ img, svg { display: block; max-width: 100%; }
 /* Four links + the CTA need ~820px, so the menu collapses below 880px */
 @media (max-width: 879px) {
   .nav-toggle { display: inline-flex; }
+  .header-inner { gap: var(--wt-space-1); }
+  .header-cta { display: inline-flex; flex: none; margin-left: auto; padding-inline: var(--wt-space-3); font-size: var(--wt-fs-small); }
+  .nav-toggle { flex: none; }
+  .site-nav .btn { display: none; }
   .site-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: var(--wt-space-4);
