@@ -65,8 +65,8 @@ img, svg { display: block; max-width: 100%; }
 .brand img { width: 168px; height: auto; }
 
 .header-cta { display: none; }
-/* Below 360px the logo, CTA and menu button no longer fit on one line; the hero CTA covers it */
-@media (max-width: 359px) { .header-inner .header-cta { display: none; } }
+/* Below 420px the logo, CTA and menu button no longer fit on one line; the hero CTA covers it */
+@media (max-width: 419px) { .header-inner .header-cta { display: none; } }
 /* Small phones: logo at 136px (brand minimum is 120px) so the CTA fits beside it */
 @media (max-width: 479px) { .brand img { width: 136px; } }
 .nav-toggle {
@@ -82,8 +82,8 @@ img, svg { display: block; max-width: 100%; }
 }
 .site-nav ul a:hover { color: var(--wt-royal); }
 
-/* Four links + the CTA need ~820px, so the menu collapses below 880px */
-@media (max-width: 879px) {
+/* The links and CTA need ~1100px, so the menu collapses below 1140px */
+@media (max-width: 1139px) {
   .nav-toggle { display: inline-flex; }
   .header-inner { gap: var(--wt-space-1); }
   .header-cta { display: inline-flex; flex: none; margin-left: auto; padding-inline: var(--wt-space-3); font-size: var(--wt-fs-small); }
@@ -124,6 +124,7 @@ img, svg { display: block; max-width: 100%; }
 .display .light { font-weight: 300; color: var(--wt-orange); letter-spacing: -0.02em; }
 /* Jakarta's comma has a wide left side-bearing that opens a gap at display sizes */
 .display .tuck { margin-left: -0.08em; }
+.eyebrow { margin-bottom: var(--wt-space-4); font-size: var(--wt-fs-small); font-weight: 600; color: var(--wt-royal); }
 .lead { margin-top: var(--wt-space-6); max-width: 34em; text-wrap: pretty; font-size: var(--wt-fs-body-lg); line-height: 1.67; color: var(--wt-slate); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--wt-space-3); margin-top: var(--wt-space-8); }
 
@@ -247,6 +248,20 @@ img, svg { display: block; max-width: 100%; }
   padding: var(--wt-space-6); background: var(--wt-orange-tint); border-radius: var(--wt-radius-md);
 }
 .callout strong { font-weight: 700; }
+
+/* Proof bar */
+.proof { background: var(--wt-royal-tint); padding-block: var(--wt-space-12); }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wt-space-8) var(--wt-space-6); }
+.figures li { display: flex; flex-direction: column; gap: var(--wt-space-2); }
+.figures li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* The figure always sits on top, even where the sentence reads label first */
+.figure { order: -1; font-size: var(--wt-fs-h2); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: var(--wt-royal); }
+.figure-label { font-size: var(--wt-fs-small); font-weight: 600; text-wrap: balance; }
+@media (min-width: 768px) {
+  .figures { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .figures li:last-child:nth-child(odd) { grid-column: auto; }
+}
+.proof-note { margin-top: var(--wt-space-8); padding-top: var(--wt-space-6); border-top: 1px solid var(--wt-royal-ring); font-size: var(--wt-fs-small); color: var(--wt-slate); }
 
 /* Contact */
 .contact-grid { display: grid; gap: var(--wt-space-12); }
