@@ -88,7 +88,6 @@ img, svg { display: block; max-width: 100%; }
   .header-inner { gap: var(--wt-space-1); }
   .header-cta { display: inline-flex; flex: none; margin-left: auto; padding-inline: var(--wt-space-3); font-size: var(--wt-fs-small); }
   .nav-toggle { flex: none; }
-  .site-nav .btn { display: none; }
   .site-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: var(--wt-space-4);
