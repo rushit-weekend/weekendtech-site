@@ -37,6 +37,9 @@ function doPost(e) {
 
   const data = {};
   Object.keys(MAX_LEN).forEach((key) => { data[key] = clean(p[key], MAX_LEN[key]); });
+  // The page folds the extra details into `message` for older copies of this script;
+  // `problem` is the visitor's own text.
+  if (p.problem) data.message = clean(p.problem, MAX_LEN.message);
 
   if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return json({ ok: false, error: 'missing_fields' });

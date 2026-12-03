@@ -65,6 +65,26 @@ function showSent(email) {
   sent.focus();
 }
 
+// Everything the visitor typed, with the extra details folded into `message`. A copy of the
+// Apps Script that predates these fields only saves name, email, kind and message, so this
+// keeps nothing from being lost. The current script reads `problem` and the separate fields.
+const DETAILS = [
+  ['phone', 'Phone or WhatsApp'], ['company', 'Company'], ['role', 'Role'], ['industry', 'Industry'],
+  ['revenue', 'Annual revenue'], ['outcome', 'Good outcome'],
+];
+
+function payload() {
+  const body = new URLSearchParams(new FormData(form));
+  const problem = body.get('message').trim();
+  const details = DETAILS
+    .map(([name, label]) => [label, (body.get(name) || '').trim()])
+    .filter(([, value]) => value)
+    .map(([label, value]) => `${label}: ${value}`);
+  body.set('problem', problem);
+  body.set('message', [problem, ...details].join('\n\n'));
+  return body;
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const invalid = Object.keys(checks).map((n) => form.elements[n]).filter((f) => !validate(f));
@@ -77,7 +97,7 @@ form.addEventListener('submit', async (e) => {
   note.setAttribute('role', 'status');
 
   try {
-    const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: payload() });
     let data = null;
     try { data = await res.json(); } catch { /* not JSON, handled below */ }
     // Apps Script runs the script, then redirects to googleusercontent.com for the reply.
