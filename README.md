@@ -21,3 +21,11 @@ weekendtech.org Workspace as rushit@weekendtech.org. Each enquiry is:
 To change the script: edit `apps-script/contact-form.gs`, paste it into the Apps Script editor
 (Sheet → Extensions → Apps Script), then Deploy → Manage deployments → Edit → New version.
 The web app URL (`FORM_ENDPOINT` in `docs/js/main.js`) stays the same.
+
+The page sends the visitor's own text as `problem`, and also a `message` with the extra details folded
+in, so an older deployment of the script still saves everything.
+
+## Unconfirmed content
+
+Copy still waiting for confirmation is left off the page and marked `TODO-CONFIRM` in
+`docs/index.html`.
