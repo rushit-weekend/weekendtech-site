@@ -289,6 +289,19 @@ img, svg { display: block; max-width: 100%; }
 .offer-work p:last-child { margin-top: var(--wt-space-2); }
 .offer h3 + .offer-work { margin-top: var(--wt-space-6); }
 
+/* Pricing stages */
+.stages .offer h3 { margin-top: 0; font-size: var(--wt-fs-h4); }
+
+/* Industries: a card per sector */
+.industries { display: grid; gap: var(--wt-space-4); }
+@media (min-width: 640px) { .industries { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .industries { grid-template-columns: repeat(4, 1fr); } }
+.industries > div { padding: var(--wt-space-6); border: 1px solid var(--wt-border); border-radius: var(--wt-radius-md); }
+/* Seven cards: the last fills its row */
+@media (min-width: 640px) { .industries > div:last-child { grid-column: span 2; } }
+.industries dt { font-weight: 700; line-height: 1.4; }
+.industries dd { margin-top: var(--wt-space-3); padding-top: var(--wt-space-3); border-top: 1px solid var(--wt-border); font-size: var(--wt-fs-small); color: var(--wt-slate); }
+
 /* Contact */
 .contact-grid { display: grid; gap: var(--wt-space-12); }
 @media (min-width: 1024px) { .contact-grid { grid-template-columns: 5fr 7fr; gap: var(--wt-space-16); } }
