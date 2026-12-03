@@ -29,10 +29,12 @@ const CONTACT_EMAIL = 'hello@weekendtech.org';
 const form = document.getElementById('contact-form');
 const note = document.getElementById('form-note');
 const submit = form.querySelector('button[type="submit"]');
+const submitLabel = submit.textContent;
 
 const checks = {
   name: (v) => v.trim().length > 0,
   email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  company: (v) => v.trim().length > 0,
   message: (v) => v.trim().length > 0,
 };
 
@@ -57,8 +59,8 @@ function showSent(email) {
   sent.className = 'form-sent';
   sent.setAttribute('role', 'status');
   sent.tabIndex = -1;
-  sent.innerHTML = '<h3>Thanks, we have your project details</h3><p></p>';
-  sent.querySelector('p').textContent = `We'll reply to ${email} the same working day, usually to set up a call. If it's urgent, write to ${CONTACT_EMAIL}.`;
+  sent.innerHTML = '<h3>Thanks, we have your details</h3><p></p>';
+  sent.querySelector('p').textContent = `We'll reply to ${email} the same working day to set up a discovery call. If it's urgent, write to ${CONTACT_EMAIL}.`;
   form.replaceWith(sent);
   sent.focus();
 }
@@ -86,7 +88,7 @@ form.addEventListener('submit', async (e) => {
     showSent(form.elements.email.value.trim());
   } catch {
     submit.disabled = false;
-    submit.textContent = 'Send project details';
+    submit.textContent = submitLabel;
     note.classList.add('is-error');
     note.setAttribute('role', 'alert');
     note.textContent = "Your details didn't send. Check your connection and try again, or email ";

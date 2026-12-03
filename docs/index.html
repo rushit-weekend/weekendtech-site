@@ -409,37 +409,80 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-copy">
-          <h2 id="contact-title">Tell us what you're building</h2>
-          <p>A few lines is enough. You'll hear back the same working day with next steps, or an honest "we're not the right fit".</p>
-          <p class="contact-direct">Prefer email? <a href="mailto:hello@weekendtech.org">hello@weekendtech.org</a></p>
+          <h2 id="contact-title">Tell us the problem. We'll map the outcome.</h2>
+          <p>Share what's not working. We reply the same working day and set up a discovery call.</p>
+          <p class="contact-direct"><a href="mailto:hello@weekendtech.org">hello@weekendtech.org</a></p>
+          <!-- TODO-CONFIRM: phone or WhatsApp number, and booking link (optional), beside the email. -->
         </div>
 
         <form class="contact-form" id="contact-form" novalidate>
-          <p class="form-hint">All fields are required.</p>
+          <p class="form-hint wide"><span class="req" aria-hidden="true">*</span> Required</p>
           <div class="field">
-            <label for="name">Your name</label>
+            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" required>
             <p class="error" id="name-error" hidden>Enter your name.</p>
           </div>
           <div class="field">
-            <label for="email">Work email</label>
+            <label for="email">Work email <span class="req" aria-hidden="true">*</span></label>
             <input id="email" name="email" type="email" autocomplete="email" required>
             <p class="error" id="email-error" hidden>Enter an email address like name@company.com.</p>
           </div>
           <div class="field">
-            <label for="kind">What do you need?</label>
-            <select id="kind" name="kind">
-              <option>A new product (platform build)</option>
-              <option>Add AI to an existing product (enterprise AI)</option>
-              <option>Ongoing development (retainer)</option>
-              <option>Finish a half-built product (rescue)</option>
-              <option>Not sure yet</option>
+            <label for="phone">Phone or WhatsApp</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="company">Company <span class="req" aria-hidden="true">*</span></label>
+            <input id="company" name="company" type="text" autocomplete="organization" required>
+            <p class="error" id="company-error" hidden>Enter your company name.</p>
+          </div>
+          <div class="field">
+            <label for="role">Your role</label>
+            <input id="role" name="role" type="text" autocomplete="organization-title">
+          </div>
+          <div class="field">
+            <label for="industry">Industry</label>
+            <select id="industry" name="industry">
+              <option value="">Select</option>
+              <option>Fast-moving consumer goods</option>
+              <option>Financial services</option>
+              <option>Ceramics or textiles</option>
+              <option>Logistics or supply chain</option>
+              <option>Healthcare</option>
+              <option>Other</option>
             </select>
           </div>
           <div class="field">
-            <label for="message">What are you building?</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-            <p class="error" id="message-error" hidden>Add a line or two about the product.</p>
+            <label for="revenue">Company annual revenue</label>
+            <select id="revenue" name="revenue">
+              <option value="">Select</option>
+              <option>Under ₹100 crore</option>
+              <option>₹100 to 500 crore</option>
+              <option>Over ₹500 crore</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kind">What do you need?</label>
+            <select id="kind" name="kind">
+              <option value="">Select</option>
+              <option>AI system or assistant</option>
+              <option>Machine learning model</option>
+              <option>Process automation</option>
+              <option>Integration or data platform</option>
+              <option>Software implementation</option>
+              <option>Custom platform or app</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="message">What problem are you trying to solve? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <p class="error" id="message-error" hidden>Add a line or two about the problem.</p>
+          </div>
+          <div class="field wide">
+            <label for="outcome">What would a good outcome look like?</label>
+            <textarea id="outcome" name="outcome" rows="4"></textarea>
           </div>
           <!-- Spam trap: hidden from people, filled in by bots. The name and label are
                deliberately not ones browser autofill recognises (it used to be "company"). -->
@@ -447,8 +490,9 @@
             <label for="wt-extra">Leave this field empty</label>
             <input id="wt-extra" name="wt_extra" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <button class="btn btn-primary" type="submit">Send project details</button>
-          <p class="form-note" id="form-note" role="status"></p>
+          <button class="btn btn-primary" type="submit">Request a discovery call</button>
+          <p class="form-confidential wide">Everything you share stays confidential.</p>
+          <p class="form-note wide" id="form-note" role="status"></p>
         </form>
       </div>
     </section>
@@ -459,15 +503,19 @@
       <img src="assets/wordmark-on-dark.svg" alt="Weekend Tech" width="168" height="24">
       <nav aria-label="Footer">
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#ai">Enterprise AI</a></li>
+          <li><a href="#services">What we build</a></li>
           <li><a href="#process">How we work</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <!-- TODO-CONFIRM: <li><a href="#work">Work</a></li> -->
           <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
           <li><a href="mailto:hello@weekendtech.org">hello@weekendtech.org</a></li>
+          <!-- TODO-CONFIRM: LinkedIn company page link. -->
         </ul>
       </nav>
-      <p class="legal">© <span id="year">2026</span> Weekend Tech LLP, Mumbai, India</p>
+      <p class="footer-line">Weekend Tech LLP · Mumbai, India · Artificial intelligence, data and automation systems since 2020</p>
+      <!-- TODO-CONFIRM: use "© 2020–2026" only if the LLP dates from 2020. -->
+      <p class="legal">© <span id="year">2026</span> Weekend Tech LLP</p>
     </div>
   </footer>
 

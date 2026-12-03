@@ -17,7 +17,16 @@ const NOTIFY_TO = 'hello@weekendtech.org';
 // your inbox. A direct copy to the owner makes sure they still see every enquiry.
 const OWNER_COPY = 'rushit@weekendtech.org';
 const SHEET_NAME = 'Enquiries';
-const MAX_LEN = { name: 200, email: 254, kind: 100, message: 5000 };
+const MAX_LEN = {
+  name: 200, email: 254, kind: 100, message: 5000,
+  phone: 60, company: 200, role: 200, industry: 100, revenue: 100, outcome: 5000,
+};
+// New columns go on the end, so rows saved before they existed stay lined up.
+const COLUMNS = [
+  ['Received', 'received'], ['Name', 'name'], ['Email', 'email'], ['Needs', 'kind'], ['Problem', 'message'],
+  ['Phone or WhatsApp', 'phone'], ['Company', 'company'], ['Role', 'role'], ['Industry', 'industry'],
+  ['Annual revenue', 'revenue'], ['Good outcome', 'outcome'],
+];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -26,12 +35,8 @@ function doPost(e) {
   // "company", which browser autofill could fill in for real people.)
   if (p.wt_extra) return json({ ok: true });
 
-  const data = {
-    name: clean(p.name, MAX_LEN.name),
-    email: clean(p.email, MAX_LEN.email),
-    kind: clean(p.kind, MAX_LEN.kind),
-    message: clean(p.message, MAX_LEN.message),
-  };
+  const data = {};
+  Object.keys(MAX_LEN).forEach((key) => { data[key] = clean(p[key], MAX_LEN[key]); });
 
   if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return json({ ok: false, error: 'missing_fields' });
@@ -40,7 +45,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    sheet().appendRow([new Date(), data.name, data.email, data.kind, data.message]);
+    sheet().appendRow(COLUMNS.map(([, key]) => (key === 'received' ? new Date() : asText(data[key]))));
   } finally {
     lock.releaseLock();
   }
@@ -50,13 +55,22 @@ function doPost(e) {
     bcc: OWNER_COPY,
     replyTo: data.email,
     name: 'Weekend Tech website',
-    subject: `New enquiry: ${data.kind || 'Website'} from ${data.name}`,
+    subject: `New enquiry: ${data.kind || 'Website'} from ${data.name}${data.company ? `, ${data.company}` : ''}`,
     body: [
       `Name: ${data.name}`,
       `Email: ${data.email}`,
-      `Needs: ${data.kind}`,
+      `Phone or WhatsApp: ${data.phone || '-'}`,
+      `Company: ${data.company || '-'}`,
+      `Role: ${data.role || '-'}`,
+      `Industry: ${data.industry || '-'}`,
+      `Annual revenue: ${data.revenue || '-'}`,
+      `Needs: ${data.kind || '-'}`,
       '',
+      'Problem:',
       data.message,
+      '',
+      'Good outcome:',
+      data.outcome || '-',
       '',
       '— Sent from the contact form on weekendtech.org. Reply to this email to answer them directly.',
     ].join('\n'),
@@ -72,14 +86,18 @@ function doGet() {
 
 function sheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) {
-    sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['Received', 'Name', 'Email', 'Needs', 'Message']);
+  const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  const headers = COLUMNS.map(([title]) => title);
+  if (sh.getLastColumn() < headers.length) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sh.setFrozenRows(1);
-    sh.getRange('1:1').setFontWeight('bold');
   }
   return sh;
+}
+
+// Sheets reads a leading =, +, - or @ as a formula, which would mangle "+91 …" phone numbers.
+function asText(value) {
+  return /^[=+\-@]/.test(value) ? `'${value}` : value;
 }
 
 function clean(value, max) {
